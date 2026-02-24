@@ -1,0 +1,111 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         UserRole  @default(USER)
+  createdAt    DateTime  @default(now())
+  albums       Album[]
+}
+
+model Album {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  coverImage  String?
+  slug        String   @unique
+  createdBy   String
+  createdAt   DateTime @default(now())
+  owner       User     @relation(fields: [createdBy], references: [id], onDelete: Restrict)
+  photos      Photo[]
+  subjects    Subject[]
+  faces       Face[]
+
+  @@index([createdBy])
+}
+
+model Photo {
+  id             String          @id @default(cuid())
+  albumId        String
+  subjectId      String?
+  faceCollection String?
+  url            String
+  storageKey     String          @unique
+  createdAt      DateTime        @default(now())
+  album          Album           @relation(fields: [albumId], references: [id], onDelete: Cascade)
+  faceEmbeddings FaceEmbedding[]
+  faces          Face[]
+
+  @@index([albumId])
+  @@index([subjectId])
+  @@index([faceCollection])
+}
+
+model Subject {
+  id        String   @id @default(uuid())
+  eventId   String
+  createdAt DateTime @default(now())
+  event     Album    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  faces     Face[]
+
+  @@index([eventId])
+}
+
+model Face {
+  id          String   @id @default(cuid())
+  eventId     String
+  subjectId   String
+  imageId     String
+  descriptor  Json
+  boundingBox Json?
+  createdAt   DateTime @default(now())
+  event       Album    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  subject     Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  image       Photo    @relation(fields: [imageId], references: [id], onDelete: Cascade)
+
+  @@index([eventId])
+  @@index([subjectId])
+  @@index([imageId])
+}
+
+model FaceEmbedding {
+  id             String   @id @default(cuid())
+  photoId        String
+  faceIndex      Int      @default(0)
+  embedding      Float[]
+  detectionScore Float?
+  createdAt      DateTime @default(now())
+  photo          Photo    @relation(fields: [photoId], references: [id], onDelete: Cascade)
+
+  @@index([photoId])
+  @@unique([photoId, faceIndex])
+}
+
+// Reserved for multi-tenant evolution.
+model Organization {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+}
+
+// Reserved for billing evolution.
+model SubscriptionPlan {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+}
