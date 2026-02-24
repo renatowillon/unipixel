@@ -10,7 +10,6 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Logo } from "@/components/ui/logo";
 import { Modal } from "@/components/ui/modal";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { useToast } from "@/components/ui/toast";
 
 type Album = {
@@ -34,7 +33,9 @@ type Props = {
 };
 
 function formatDate(value: string) {
-  return new Intl.DateTimeFormat("pt-BR", { dateStyle: "medium" }).format(new Date(value));
+  return new Intl.DateTimeFormat("pt-BR", { dateStyle: "medium" }).format(
+    new Date(value),
+  );
 }
 
 export function AdminAlbums({ initialAlbums, account }: Props) {
@@ -49,7 +50,11 @@ export function AdminAlbums({ initialAlbums, account }: Props) {
     const response = await fetch("/api/admin/albums");
     if (!response.ok) {
       const payload = (await response.json()) as { error?: string };
-      push({ type: "error", title: "Falha ao carregar", message: payload.error ?? "Erro inesperado" });
+      push({
+        type: "error",
+        title: "Falha ao carregar",
+        message: payload.error ?? "Erro inesperado",
+      });
       return;
     }
 
@@ -116,14 +121,24 @@ export function AdminAlbums({ initialAlbums, account }: Props) {
           </Link>
         </nav>
         <div className="mt-auto space-y-3 pt-6">
-          <Link href="/admin/settings" className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
+          <Link
+            href="/admin/settings"
+            className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3"
+          >
             <Avatar name={account.name} />
             <div className="min-w-0">
-              <p className="truncate text-sm font-medium text-[#f2f5ff]">{account.name}</p>
+              <p className="truncate text-sm font-medium text-[#f2f5ff]">
+                {account.name}
+              </p>
               <p className="truncate text-xs text-[#9da8c6]">{account.email}</p>
             </div>
           </Link>
-          <Button variant="ghost" size="sm" className="justify-start text-[#9da8c6] hover:bg-white/5 hover:text-white" onClick={() => void logout()}>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="justify-start text-[#9da8c6] hover:bg-white/5 hover:text-white"
+            onClick={() => void logout()}
+          >
             Logout
           </Button>
         </div>
@@ -133,17 +148,27 @@ export function AdminAlbums({ initialAlbums, account }: Props) {
         <div className="mx-auto w-full max-w-6xl space-y-8">
           <header className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <Button variant="secondary" size="sm" className="border-white/10 bg-white/5 text-[#dbe4ff] lg:hidden" onClick={() => setIsMenuOpen((prev) => !prev)}>
+              <Button
+                variant="secondary"
+                size="sm"
+                className="border-white/10 bg-white/5 text-[#dbe4ff] lg:hidden"
+                onClick={() => setIsMenuOpen((prev) => !prev)}
+              >
                 Menu
               </Button>
               <div>
-                <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">Albuns</h1>
-                <p className="mt-1 text-sm text-[#9da8c6]">Gerencie os albuns e organize as fotos do evento.</p>
+                <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
+                  Albuns
+                </h1>
+                <p className="mt-1 text-sm text-[#9da8c6]">
+                  Gerencie os albuns e organize as fotos do evento.
+                </p>
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <ThemeToggle />
-              <Button onClick={() => setIsCreateOpen(true)}>+ Criar album</Button>
+              <Button onClick={() => setIsCreateOpen(true)}>
+                + Criar album
+              </Button>
             </div>
           </header>
 
@@ -151,7 +176,8 @@ export function AdminAlbums({ initialAlbums, account }: Props) {
             <Card className="rounded-xl border-white/10 bg-[#111a2d] p-10 text-center">
               <h3 className="text-xl font-semibold">Nenhum album criado</h3>
               <p className="mt-2 text-sm text-[#9da8c6]">
-                Comece criando seu primeiro album para upload e reconhecimento facial.
+                Comece criando seu primeiro album para upload e reconhecimento
+                facial.
               </p>
               <Button className="mt-5" onClick={() => setIsCreateOpen(true)}>
                 + Criar album
@@ -168,7 +194,11 @@ export function AdminAlbums({ initialAlbums, account }: Props) {
                   <div className="h-44 overflow-hidden border-b border-white/10 bg-[#0f172a]">
                     {album.coverImage ? (
                       // coverImage e opcional no payload; renderiza se existir.
-                      <img src={album.coverImage} alt={`Capa do album ${album.title}`} className="h-full w-full object-cover" />
+                      <img
+                        src={album.coverImage}
+                        alt={`Capa do album ${album.title}`}
+                        className="h-full w-full object-cover"
+                      />
                     ) : (
                       <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-[#90a0c5]">
                         <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5">
@@ -181,8 +211,12 @@ export function AdminAlbums({ initialAlbums, account }: Props) {
 
                   <div className="space-y-3 p-4">
                     <div>
-                      <h3 className="line-clamp-1 text-lg font-semibold">{album.title}</h3>
-                      <p className="mt-1 line-clamp-2 text-sm text-[#9da8c6]">{album.description || "Sem descricao."}</p>
+                      <h3 className="line-clamp-1 text-lg font-semibold">
+                        {album.title}
+                      </h3>
+                      <p className="mt-1 line-clamp-2 text-sm text-[#9da8c6]">
+                        {album.description || "Sem descricao."}
+                      </p>
                     </div>
 
                     <div className="flex items-center justify-between text-xs text-[#8f9dbc]">
@@ -204,7 +238,10 @@ export function AdminAlbums({ initialAlbums, account }: Props) {
         description="Defina nome e descricao para comecar os uploads."
         onClose={() => setIsCreateOpen(false)}
       >
-        <CreateAlbumForm onCreated={() => void loadAlbums()} onDone={() => setIsCreateOpen(false)} />
+        <CreateAlbumForm
+          onCreated={() => void loadAlbums()}
+          onDone={() => setIsCreateOpen(false)}
+        />
       </Modal>
     </div>
   );

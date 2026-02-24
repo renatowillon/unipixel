@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { requireAdminUser } from "@/lib/request-auth";
 import { authService } from "@/services/auth.service";
 import { SettingsView } from "@/components/admin/settings-view";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 export const dynamic = "force-dynamic";
 

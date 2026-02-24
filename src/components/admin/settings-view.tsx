@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { FloatingInput } from "@/components/ui/input-floating";
 import { useToast } from "@/components/ui/toast";
+import Link from "next/link";
 
 type User = {
   id: string;
@@ -60,9 +61,18 @@ export function SettingsView({ initialUser }: Props) {
 
   return (
     <main className="mx-auto max-w-3xl space-y-6 px-5 py-8">
-      <header>
-        <h1 className="text-3xl font-semibold">Configurações</h1>
-        <p className="text-sm text-[var(--text-secondary)]">Atualize seus dados de perfil e conta.</p>
+      <header className="flex gap-2 items-center">
+        <div>
+          <Link href="/admin">
+            <Button variant="secondary">Voltar</Button>
+          </Link>
+        </div>
+        <div>
+          <h1 className="text-3xl font-semibold">Configurações</h1>
+          <p className="text-sm text-[var(--text-secondary)]">
+            Atualize seus dados de perfil e conta.
+          </p>
+        </div>
       </header>
 
       <Card className="p-6">
@@ -70,7 +80,9 @@ export function SettingsView({ initialUser }: Props) {
           <Avatar name={name} className="h-11 w-11 text-sm" />
           <div>
             <p className="text-sm font-semibold">{name}</p>
-            <p className="text-sm text-[var(--text-secondary)]">{initialUser.role}</p>
+            <p className="text-sm text-[var(--text-secondary)]">
+              {initialUser.role}
+            </p>
           </div>
         </div>
 

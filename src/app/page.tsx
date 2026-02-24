@@ -1,14 +1,12 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 export default function HomePage() {
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
       <nav className="mb-16 flex items-center justify-between">
         <Logo />
-        <ThemeToggle />
       </nav>
 
       <section className="space-y-8">
@@ -19,7 +17,8 @@ export default function HomePage() {
           Compartilhamento de fotos com busca facial, pronto para escalar.
         </h1>
         <p className="max-w-2xl text-lg text-[var(--text-secondary)]">
-          uniPixel conecta fotógrafos e participantes em uma experiência simples, rápida e profissional.
+          uniPixel conecta fotógrafos e participantes em uma experiência
+          simples, rápida e profissional.
         </p>
       </section>
 

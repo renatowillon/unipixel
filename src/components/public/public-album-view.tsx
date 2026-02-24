@@ -34,7 +34,12 @@ type Props = {
   photos: Photo[];
 };
 
-export function PublicAlbumView({ albumSlug, albumTitle, albumCoverImage, photos }: Props) {
+export function PublicAlbumView({
+  albumSlug,
+  albumTitle,
+  albumCoverImage,
+  photos,
+}: Props) {
   const [matches, setMatches] = useState<Match[]>([]);
   const [activeTab, setActiveTab] = useState<"search" | "all">("search");
   const [viewerItems, setViewerItems] = useState<GalleryItem[]>([]);
@@ -81,27 +86,35 @@ export function PublicAlbumView({ albumSlug, albumTitle, albumCoverImage, photos
     <main className="mx-auto max-w-6xl px-6 py-8">
       <header className="mb-10 flex flex-wrap items-center justify-between gap-3">
         <Logo />
-        <ThemeToggle />
       </header>
 
       <section className="mb-8 overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--surface)] shadow-[var(--elevation-1)]">
         <div className="relative h-48 w-full md:h-64">
           {albumCoverImage ? (
-            <Image src={albumCoverImage} alt="Capa do album" fill className="object-cover" />
+            <Image
+              src={albumCoverImage}
+              alt="Capa do album"
+              fill
+              className="object-cover"
+            />
           ) : (
             <div className="h-full w-full bg-[linear-gradient(120deg,#1e293b,#0f172a)]" />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/35 to-transparent" />
           <div className="absolute bottom-0 left-0 p-6">
             <Badge>Album publico</Badge>
-            <h1 className="mt-3 text-3xl font-semibold text-white md:text-4xl">{albumTitle}</h1>
+            <h1 className="mt-3 text-3xl font-semibold text-white md:text-4xl">
+              {albumTitle}
+            </h1>
             <p className="mt-2 max-w-xl text-sm text-white/85 md:text-base">
               Envie sua selfie para localizar suas fotos automaticamente.
             </p>
           </div>
         </div>
         <div className="p-6">
-          <Button onClick={() => setActiveTab("search")}>Buscar minhas fotos</Button>
+          <Button onClick={() => setActiveTab("search")}>
+            Buscar minhas fotos
+          </Button>
         </div>
       </section>
 
@@ -123,7 +136,8 @@ export function PublicAlbumView({ albumSlug, albumTitle, albumCoverImage, photos
             <h2 className="mb-3 text-lg font-semibold">Resultados</h2>
             {matches.length === 0 ? (
               <p className="text-sm text-[var(--text-secondary)]">
-                Nenhuma foto encontrada ainda. Envie sua selfie para iniciar a busca.
+                Nenhuma foto encontrada ainda. Envie sua selfie para iniciar a
+                busca.
               </p>
             ) : (
               <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
@@ -149,7 +163,9 @@ export function PublicAlbumView({ albumSlug, albumTitle, albumCoverImage, photos
                       className="h-36 w-full rounded-lg object-cover"
                     />
                     <div className="mt-2 flex items-center justify-between gap-2">
-                      <p className="text-xs text-[var(--text-secondary)]">Score: {(item.score ?? 0).toFixed(3)}</p>
+                      <p className="text-xs text-[var(--text-secondary)]">
+                        Score: {(item.score ?? 0).toFixed(3)}
+                      </p>
                       <a
                         href={item.url}
                         download
@@ -210,11 +226,17 @@ export function PublicAlbumView({ albumSlug, albumTitle, albumCoverImage, photos
 
       {currentItem ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-          <button type="button" className="absolute inset-0" aria-label="Fechar visualizador" onClick={closeViewer} />
+          <button
+            type="button"
+            className="absolute inset-0"
+            aria-label="Fechar visualizador"
+            onClick={closeViewer}
+          />
           <div className="relative z-10 w-full max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-black/30 p-4 backdrop-blur-sm">
             <div className="mb-3 flex items-center justify-between">
               <span className="text-sm text-white/80">
-                {activeIndex !== null ? activeIndex + 1 : 0} / {viewerItems.length}
+                {activeIndex !== null ? activeIndex + 1 : 0} /{" "}
+                {viewerItems.length}
               </span>
               <a
                 href={currentItem.url}
