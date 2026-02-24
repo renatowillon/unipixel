@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { UploadPhotosForm } from "@/components/admin/upload-photos-form";
@@ -23,6 +25,7 @@ type Props = {
 
 export function AlbumAdminView({ albumId, albumSlug, albumTitle, albumCoverImage, initialPhotos }: Props) {
   const { push } = useToast();
+  const router = useRouter();
   const [photos, setPhotos] = useState(initialPhotos);
   const [coverImage, setCoverImage] = useState<string | null>(albumCoverImage ?? null);
   const [publicLink, setPublicLink] = useState(`/albums/${albumSlug}`);
@@ -99,6 +102,26 @@ export function AlbumAdminView({ albumId, albumSlug, albumTitle, albumCoverImage
     });
   }
 
+  async function deleteAlbum() {
+    const confirmed = window.confirm("Tem certeza que deseja apagar este album? Esta acao remove fotos e dados relacionados.");
+    if (!confirmed) {
+      return;
+    }
+
+    const response = await fetch(`/api/admin/albums/${albumId}`, {
+      method: "DELETE",
+    });
+
+    if (!response.ok) {
+      const payload = (await response.json()) as { error?: string };
+      push({ type: "error", title: "Falha ao apagar album", message: payload.error ?? "Erro inesperado" });
+      return;
+    }
+
+    push({ type: "success", title: "Album apagado com sucesso" });
+    router.push("/admin/albums");
+  }
+
   const currentPhoto = activeIndex !== null ? photos[activeIndex] : null;
 
   function openPhoto(index: number) {
@@ -127,10 +150,19 @@ export function AlbumAdminView({ albumId, albumSlug, albumTitle, albumCoverImage
     <main className="mx-auto max-w-6xl space-y-6 px-5 py-8">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
+          <Link
+            href="/admin/albums"
+            className="mb-2 inline-flex h-9 items-center rounded-lg border border-[var(--border-color)] px-3 text-sm text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-secondary)]"
+          >
+            Voltar para albuns
+          </Link>
           <h1 className="text-3xl font-semibold">{albumTitle}</h1>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">Gerencie uploads e conteudo do album.</p>
         </div>
         <div className="flex items-center gap-2">
+          <Button variant="danger" onClick={() => void deleteAlbum()}>
+            Apagar album
+          </Button>
           <Button variant="secondary" onClick={() => void reindexFace()}>
             Reindexar reconhecimento
           </Button>

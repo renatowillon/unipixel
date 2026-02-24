@@ -1,6 +1,8 @@
 import { albumRepository } from "@/repositories/album.repository";
 import { photoRepository } from "@/repositories/photo.repository";
 import { createSlug } from "@/lib/slug";
+import { supabaseAdmin } from "@/lib/supabase";
+import { env } from "@/lib/env";
 
 export const albumService = {
   listAlbums() {
@@ -28,6 +30,21 @@ export const albumService = {
     const existing = await albumRepository.findById(albumId);
     if (!existing) {
       throw new Error("Album not found");
+    }
+
+    const photos = await photoRepository.listByAlbumId(albumId);
+    const keys = photos.map((photo) => photo.storageKey).filter(Boolean);
+
+    for (let i = 0; i < keys.length; i += 100) {
+      const chunk = keys.slice(i, i + 100);
+      if (!chunk.length) {
+        continue;
+      }
+
+      const { error } = await supabaseAdmin.storage.from(env.SUPABASE_BUCKET).remove(chunk);
+      if (error) {
+        throw new Error(`Failed to delete album files from storage: ${error.message}`);
+      }
     }
 
     return albumRepository.deleteById(albumId);
